@@ -76,9 +76,14 @@ const onFileInputChange = () => {
 const onCloseButtonClick = () => closeForm();
 const onFormSubmit = async (evt) => {
   evt.preventDefault();
-  if (!pristine.validate() || submitButton.disabled) {
+  if (submitButton.disabled) {
     return;
   }
+  pristine.reset();
+  if (!pristine.validate()) {
+    return;
+  }
+  pristine.reset();
   submitButton.disabled = true;
   try {
     await sendPhoto(new FormData(form));
