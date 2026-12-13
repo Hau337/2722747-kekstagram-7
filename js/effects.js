@@ -26,7 +26,7 @@ const onSliderUpdate = (values, handle) => {
   }
   const value = Number(values[handle]);
   const effect = effects[currentEffect];
-  effectValue.value = value;
+  effectValue.value = values[handle];
   preview.style.filter = `${effect.filter}(${value}${effect.unit})`;
 };
 
