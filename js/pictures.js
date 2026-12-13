@@ -6,6 +6,8 @@ const pictureTemplate = document.querySelector('#picture').content.querySelector
 const renderPictures = (photos) => {
   const fragment = document.createDocumentFragment();
 
+  picturesContainer.querySelectorAll('.picture').forEach((picture) => picture.remove());
+
   photos.forEach((photo) => {
     const {url, description, likes, comments} = photo;
     const picture = pictureTemplate.cloneNode(true);

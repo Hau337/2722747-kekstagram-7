@@ -1,21 +1,15 @@
 const SERVER_URL = 'https://29.javascript.htmlacademy.pro/kekstagram';
 
-const getPhotos = async () => {
-  const response = await fetch(`${SERVER_URL}/data`);
+const request = async (url, options) => {
+  const response = await fetch(url, options);
   if (!response.ok) {
-    throw new Error('Не удалось загрузить фотографии');
+    throw new Error('Ошибка запроса');
   }
-  return response.json();
+  return response;
 };
 
-const sendPhoto = async (formData) => {
-  const response = await fetch(SERVER_URL, {
-    method: 'POST',
-    body: formData
-  });
-  if (!response.ok) {
-    throw new Error('Не удалось отправить фотографию');
-  }
-};
+const getPhotos = async () => (await request(`${SERVER_URL}/data`)).json();
+
+const sendPhoto = (formData) => request(SERVER_URL, {method: 'POST', body: formData});
 
 export {getPhotos, sendPhoto};
