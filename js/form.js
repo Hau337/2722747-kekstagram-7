@@ -83,6 +83,7 @@ const onFormSubmit = async (evt) => {
   if (!pristine.validate()) {
     return;
   }
+  pristine.reset();
   submitButton.disabled = true;
   try {
     await sendPhoto(new FormData(form));
